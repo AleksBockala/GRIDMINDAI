@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GridMindAI System Architecture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 2rem;
+        }
+        .diagram-container {
+            width: 100%;
+            max-width: 1280px;
+            /* Maintain 16:9 aspect ratio */
+            aspect-ratio: 16 / 9;
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .node {
+            transition: all 0.3s ease;
+        }
+        .node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body>
+    <div class="diagram-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet">
+
+            <!-- Define Colors and Shadows -->
+            <defs>
+                <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.1"/>
+                </filter>
+            </defs>
+
+            <!-- Text Styles -->
+            <style>
+                .text-label { font-size: 24px; font-weight: 600; text-anchor: middle; dominant-baseline: middle; fill: #1f2937; }
+                .text-label-small { font-size: 16px; font-weight: 500; text-anchor: middle; dominant-baseline: middle; fill: #6b7280; }
+                .text-title { font-size: 32px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; fill: #1f2937; }
+                .icon-path { fill: #1f2937; }
+            </style>
+
+            <!-- Connections / Data Flow Lines -->
+            <g class="connections" stroke="#d1d5db" stroke-width="2" stroke-linecap="round" marker-end="url(#arrowhead)">
+                <!-- Line from Sheets to News Finder -->
+                <path d="M640,360 L320,180" />
+                <!-- Line from Sheets to Engine News -->
+                <path d="M640,360 L960,180" />
+                <!-- Line from Sheets to Workshop -->
+                <path d="M640,360 L320,540" />
+                <!-- Line from Sheets to Engine Pro -->
+                <path d="M640,360 L960,540" />
+            </g>
+
+            <!-- Arrowhead Marker -->
+            <marker id="arrowhead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#d1d5db" />
+            </marker>
+
+            <!-- Central Hub: Google Sheets -->
+            <g transform="translate(540, 260)">
+                <rect x="0" y="0" width="200" height="200" rx="20" ry="20" fill="#4285F4" filter="url(#shadow)" class="node"></rect>
+                <text x="100" y="100" class="text-title" fill="white">Google Sheets</text>
+            </g>
+
+            <!-- Module 1: News Finder (Free) -->
+            <g transform="translate(220, 80)">
+                <rect x="0" y="0" width="200" height="200" rx="20" ry="20" fill="#e5e7eb" filter="url(#shadow)" class="node"></rect>
+                <!-- Icons -->
+                <g transform="translate(50, 40)">
+                    <!-- News Icon -->
+                    <path class="icon-path" d="M30 0H70C72.21 0 74 1.79 74 4V54C74 56.21 72.21 58 70 58H30C27.79 58 26 56.21 26 54V4C26 1.79 27.79 0 30 0ZM30 50H70V8H30V50ZM35 15H65V18H35V15ZM35 22H65V25H35V22ZM35 29H65V32H35V29ZM35 36H55V39H35V36Z" />
+                    <!-- Search Icon -->
+                    <path class="icon-path" d="M12 40C12 30.61 19.39 23 28.5 23C37.61 23 45 30.61 45 40C45 49.39 37.61 57 28.5 57C19.39 57 12 49.39 12 40ZM28.5 52C22.15 52 17 46.85 17 40C17 33.15 22.15 28 28.5 28C34.85 28 40 33.15 40 40C40 46.85 34.85 52 28.5 52ZM67 60L53.5 46.5L60.5 44.5L74 58L67 60Z" />
+                </g>
+                <text x="100" y="150" class="text-label">News Finder</text>
+                <text x="100" y="180" class="text-label-small">(Free)</text>
+            </g>
+
+            <!-- Module 2: Engine News (Paid) -->
+            <g transform="translate(860, 80)">
+                <rect x="0" y="0" width="200" height="200" rx="20" ry="20" fill="#3b82f6" filter="url(#shadow)" class="node"></rect>
+                <!-- Icons -->
+                <g transform="translate(50, 40)">
+                    <!-- Article Generation Icon (Pen & Paper) -->
+                    <path class="icon-path" fill="white" d="M50 0L30 20L40 30L60 10L50 0ZM10 40H30V60H10V40ZM35 35L15 55L25 65L45 45L35 35Z" />
+                </g>
+                <text x="100" y="150" class="text-label" fill="white">Engine News</text>
+                <text x="100" y="180" class="text-label-small" fill="white">(Paid)</text>
+            </g>
+
+            <!-- Module 3: Workshop (Paid) -->
+            <g transform="translate(220, 440)">
+                <rect x="0" y="0" width="200" height="200" rx="20" ry="20" fill="#3b82f6" filter="url(#shadow)" class="node"></rect>
+                <!-- Icons -->
+                <g transform="translate(50, 40)">
+                    <!-- Creation Tools Icon (Wrench & Hammer) -->
+                    <path class="icon-path" fill="white" d="M50 0L30 20L40 30L60 10L50 0ZM10 40H30V60H10V40ZM35 35L15 55L25 65L45 45L35 35Z" />
+                    <path class="icon-path" fill="white" d="M50 20L70 40L60 50L40 30L50 20ZM10 60H30V80H10V60ZM35 55L15 75L25 85L45 65L35 55Z" />
+                </g>
+                <text x="100" y="150" class="text-label" fill="white">Workshop</text>
+                <text x="100" y="180" class="text-label-small" fill="white">(Paid)</text>
+            </g>
+
+            <!-- Module 4: Engine Pro (Premium) -->
+            <g transform="translate(860, 440)">
+                <rect x="0" y="0" width="200" height="200" rx="20" ry="20" fill="#FBBF24" filter="url(#shadow)" class="node"></rect>
+                <!-- Icons -->
+                <g transform="translate(50, 40)">
+                    <!-- Advanced Automation Icon (Gear & Lightning) -->
+                    <path class="icon-path" fill="white" d="M50 0L30 20L40 30L60 10L50 0ZM10 40H30V60H10V40ZM35 35L15 55L25 65L45 45L35 35Z" />
+                    <path class="icon-path" fill="white" d="M50 20L70 40L60 50L40 30L50 20ZM10 60H30V80H10V60ZM35 55L15 75L25 85L45 65L35 55Z" />
+                </g>
+                <text x="100" y="150" class="text-label" fill="white">Engine Pro</text>
+                <text x="100" y="180" class="text-label-small" fill="white">(Premium)</text>
+            </g>
+
+        </svg>
+    </div>
+</body>
+</html>
+
